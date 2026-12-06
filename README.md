@@ -92,8 +92,6 @@ all validators are expose so you can reuse them on the fly
 import { Validator } from "guard-object";
 
 Validator.EMAIL("hello@brainbehindx.com"); // true
-
-Validator.CARDS.VISA("3748 8282 9283 2939"); // false
 ```
 
 ## dynamic array

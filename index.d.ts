@@ -32,18 +32,6 @@ interface FootPrintSignal<PassValue> {
     EMAIL: PassValue;
     PHONE: PassValue;
     PHONE_STRICT: PassValue;
-    CARDS: {
-        CREDIT_CARD: PassValue;
-        CREDIT_CARD_STRICT: PassValue;
-        VISA: PassValue;
-        VISA_STRICT: PassValue;
-        MASTERCARD: PassValue;
-        MASTERCARD_STRICT: PassValue;
-        AMERICA_EXPRESS: PassValue;
-        AMERICA_EXPRESS_STRICT: PassValue;
-        DISCOVER: PassValue;
-        DISCOVER_STRICT: PassValue
-    },
     IP_ADDRESS: {
         GENERAL: PassValue;
         IP_V4: PassValue;
@@ -71,11 +59,6 @@ interface FootPrintSignal<PassValue> {
         ['YYYY/MM/DD']: PassValue;
         ['MM-DD-YYYY']: PassValue;
         ['DD-MM-YYYY']: PassValue;
-        ['YYYY/MM/DD HH:MM:SS']: PassValue;
-        ['YYYY/MM/DD HH:MM']: PassValue;
-        ['MM/DD/YYYY HH:MM:SS AM/PM']: PassValue;
-        ['MM/DD/YYYY HH:MM AM/PM']: PassValue;
-        ['MM/DD/YYYY 24:MM']: PassValue;
     }
 }
 
@@ -89,26 +72,32 @@ type CustomValidator = (testCase: any, testCaseParent?: any, nearestArrayIndex?:
 type FootPrint = Symbol | CustomValidator | string | RegExp | number | ArrayFootPrint | FootPrint[] | FootPrintObject;
 type GuardedObject = any;
 
+type GuardLocation = Array<string | number>;
+
 interface GuardParams {
-    location: string[];
-    description: string;
+    location: GuardLocation;
+    error: string;
+    description: string | undefined;
     footprint: FootPrint;
-    value: any;
+    testCase: any;
 }
 
-declare class ArrayFootPrint {
-    constructor(footprint: FootPrint);
+interface ArrayFootPrint {
+    footprint: FootPrint;
+    filled: boolean | undefined;
+    __guard_signal: Symbol
 }
 
 export class GuardError {
     constructor(params: GuardParams);
 
-    // match(footprint) {
-    //     // TODO:
-    // }
-    getDescription(): string;
+    get location(): GuardLocation | undefined;
+    get description(): string | undefined;
+    get footprint(): FootPrint;
+    get testCase(): any;
+
     toString(): string;
-    toJSON(): string;
+    toJSON(): GuardParams | undefined;
 }
 
 interface GuardSignalX extends FootPrintSignal<Symbol> { }
